@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurses of the Future — أ.أحمد رمضان</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --navy: #0c2340;
+      --navy-2: #163a66;
+      --accent: #1d4ed8;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(12, 35, 64, 0.08);
+    }
+
+    body.dark {
+      --bg: #07111f;
+      --surface: #0e1d33;
+      --surface-alt: #132642;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --navy: #06101e;
+      --navy-2: #0f294a;
+      --accent: #3b82f6;
+      --border: #1e3556;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: #dbeafe;
+      font-size: 0.96rem;
+    }
+
+    nav {
+      background: var(--navy-2);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-btn,
+    .theme-btn {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active,
+    .theme-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 26px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    p.muted {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .search-results {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .search-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.14);
+    }
+
+    .quran-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .quran-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .pdf-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pdf-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-viewer-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .pdf-viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .pdf-viewer {
+      width: 100%;
+      height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .option-label input {
+      width: auto;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nurses of the Future</h1>
+    <p>أ.أحمد رمضان — كلية التمريض جامعة القاهرة</p>
+  </header>
+
+  <nav>
+    <button type="button" class="nav-btn active" data-view="home-view">الرئيسية</button>
+    <button type="button" class="nav-btn" data-view="quran-view">القرآن الكريم</button>
+    <button type="button" class="nav-btn" data-view="subjects-view">مواد التمريض</button>
+    <button type="button" class="nav-btn" data-view="quiz-view">الكويزات والامتحانات</button>
+    <button type="button" class="theme-btn" id="theme-toggle">الوضع الليلي</button>
+  </nav>
+
+  <main>
+    <!-- 1. الرئيسية -->
+    <section id="home-view" class="view active">
+      <div class="box">
+        <h2>أهلًا بك في Nurses of the Future</h2>
+        <p class="muted">
+          إعداد.أ <strong>أحمد رمضان</strong> — منصة دراسية لطلاب التمريض تضم ملخصات المحاضرات، عارض ملفات PDF، كويزات تدريبية، وتلاوات القرآن الكريم كاملة.
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>بحث سريع في المنصة</h2>
+        <input type="text" id="site-search-input" placeholder="ابحث باسم مادة، ملف PDF، سورة، أو سؤال..." />
+        <div class="search-results" id="site-search-results"></div>
+      </div>
+    </section>
+
+    <!-- 2. القرآن الكريم -->
+    <section id="quran-view" class="view">
+      <div class="box">
+        <h2>المصحف الصوتي الكامل (114 سورة)</h2>
+        <div class="quran-controls">
+          <input type="text" id="surah-search" placeholder="ابحث باسم السورة أو رقمها..." />
+          <select id="surah-select"></select>
+        </div>
+
+        <div class="player-box">
+          <h3 id="current-surah-title">1 - سورة الفاتحة</h3>
+          <audio id="quran-player" controls preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. مواد التمريض -->
+    <section id="subjects-view" class="view">
+      <div class="box">
+        <h2>مواد التمريض</h2>
+        <div class="cards-grid" id="subjects-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- صفحة تفاصيل المادة -->
+    <section id="subject-detail-view" class="view">
+      <div class="box">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <h2 id="detail-subject-title" style="margin-bottom: 0;">اسم المادة</h2>
+          <button type="button" class="btn btn-secondary" id="back-to-subjects-btn">العودة للمواد</button>
+        </div>
+        <p class="muted" id="detail-subject-desc"></p>
+
+        <div class="pdf-list" id="detail-pdf-list"></div>
+
+        <div class="pdf-viewer-wrap" id="detail-pdf-viewer-wrap">
+          <div class="pdf-viewer-header">
+            <strong id="active-pdf-name">معاينة الملف</strong>
+            <button type="button" class="btn btn-secondary" id="close-pdf-viewer-btn">إغلاق المعاينة</button>
+          </div>
+          <iframe id="detail-pdf-viewer" class="pdf-viewer" title="عارض ملف PDF"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. الكويزات والامتحانات -->
+    <section id="quiz-view" class="view">
+      <div class="box">
+        <h2>الكويزات والامتحانات</h2>
+        <select id="quiz-subject-select" style="margin-bottom: 16px;"></select>
+        <div id="all-quiz-questions-container"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+          <button type="button" class="btn" id="submit-all-quiz-btn">تسليم الامتحان</button>
+          <button type="button" class="btn btn-secondary" id="reset-all-quiz-btn">إعادة تعيين</button>
+        </div>
+        <div class="result-box" id="all-quiz-result" style="display: none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Nurses of the Future — إعداد أ.أحمد رمضان
+  </footer>
+
+  <script>
+    (function () {
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", function () {
+        document.body.classList.toggle("dark");
+        themeToggle.textContent = document.body.classList.contains("dark") ? "الوضع النهاري" : "الوضع الليلي";
+      });
+
+      const navButtons = document.querySelectorAll(".nav-btn");
+      const views = document.querySelectorAll(".view");
+
+      function switchView(viewId) {
+        views.forEach(function (v) {
+          v.classList.remove("active");
+        });
+        navButtons.forEach(function (b) {
+          b.classList.toggle("active", b.dataset.view === viewId);
+        });
+        const target = document.getElementById(viewId);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchView(btn.dataset.view);
+        });
+      });
+
+      const surahs = [
+        "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+        "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+        "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+        "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+        "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+        "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+        "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+        "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+        "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+        "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+        "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+        "المسد", "الإخلاص", "الفلق", "الناس"
+      ];
+
+      const surahSelect = document.getElementById("surah-select");
+      const surahSearch = document.getElementById("surah-search");
+      const currentSurahTitle = document.getElementById("current-surah-title");
+      const quranPlayer = document.getElementById("quran-player");
+
+      function getSurahUrl(num) {
+        return "https://server8.mp3quran.net/afs/" + String(num).padStart(3, "0") + ".mp3";
+      }
+
+      function populateSurahs(filterText) {
+        const clean = (filterText || "").trim().toLowerCase();
+        surahSelect.innerHTML = "";
+        surahs.forEach(function (name, idx) {
+          const num = idx + 1;
+          const label = num + " - سورة " + name;
+          if (!clean || name.toLowerCase().includes(clean) || String(num) === clean || label.toLowerCase().includes(clean)) {
+            const opt = document.createElement("option");
+            opt.value = num;
+            opt.textContent = label;
+            surahSelect.appendChild(opt);
+          }
+        });
+        if (!surahSelect.options.length) {
+          const opt = document.createElement("option");
+          opt.textContent = "لا توجد سورة مطابقة";
+          surahSelect.appendChild(opt);
+        }
+      }
+
+      function loadSurah(num, autoPlay) {
+        const idx = Number(num) - 1;
+        if (idx < 0 || idx >= surahs.length) return;
+        currentSurahTitle.textContent = num + " - سورة " + surahs[idx];
+        quranPlayer.src = getSurahUrl(num);
+        if (autoPlay) quranPlayer.play().catch(function () {});
+      }
+
+      populateSurahs();
+      loadSurah(1, false);
+
+      surahSelect.addEventListener("change", function () {
+        if (surahSelect.value) loadSurah(surahSelect.value, true);
+      });
+
+      surahSearch.addEventListener("input", function () {
+        populateSurahs(surahSearch.value);
+        if (surahSelect.options.length && surahSelect.options[0].value) {
+          loadSurah(surahSelect.options[0].value, false);
+        }
+      });
+
+      const nursingSubjects = [
+        {
+          id: "anatomy",
+          name: "التشريح (Anatomy)",
+          desc: "تركيب وتنظيم أجهزة وأعضاء جسم الإنسان.",
+          pdfs: [
+            { title: "Respiratory System - Sum", url: "pdfs/Respiratory System - Sum#.pdf" },
+            { title: "Cardiovascular System - Sum", url: "pdfs/Cardiovascular System - Sum #.pdf" },
+            { title: "Genital System SUM", url: "pdfs/Genital System SUM.pdf" },
+            { title: "Muscles and tendons", url: "pdfs/7-Muscles and tendons.pdf" },
+            { title: "Joints and bursa", url: "pdfs/6-Joints and bursa.pdf" },
+            { title: "Urinary System - Sum", url: "pdfs/Urinary System - Sum.pdf" },
+            { title: "Endocrine System - Sum", url: "pdfs/Endocrine System - Sum 3.pdf" },
+            { title: "Cartilage", url: "pdfs/Cartilage.pdf" },
+            { title: "Fascia", url: "pdfs/Fascia.pdf" },
+            { title: "Nervous System SUM", url: "pdfs/Nervous System SUM.pdf" },
+            {title: "Bones - نظري#", url: "pdfs/Bones - نظري#.pdf"},
+            {title: "1- introduction", url: "pdfs/1- introduction.pptx"},
+            {title: "2-skin", url: "pdfs/2-skin.pptx"},
+            {title: "Joints", url: "pdfs/Joints.pdf"},
+            {title: "Terminology & Anatomical positions", url: "pdfs/Terminology & Anatomical positions.pdf"},
+             ],  
+
+          quiz: [
+            {
+              question: "أي حجرة من القلب تضخ الدم المؤكسد إلى الجسم عبر الشريان الأورطي؟",
+              options: ["الأذين الأيمن", "البطين الأيمن", "الأذين الأيسر", "البطين الأيسر"],
+              answerIndex: 3
+            }
+          ]
+        
+        },
+        {
+          id: "physiology",
+          name: "علم وظائف الأعضاء (Physiology)",
+          desc: "وظائف والآليات الفسيولوجية لأجهزة الجسم المختلفة.",
+          pdfs: [
+            { title: "Lec 1 - Phy - Introduction to Human Physiology", url: "pdfs/Lec 1 - Phy - Introduction to Human Physiology.pdf" },
+            { title: "Lec 2 - Phy - RBCs", url: "pdfs/Lec 2 - Phy - RBCs.pdf" },
+            { title: "Lec_3_Phy_White_Blood_Cells_&_The_Autonomic_Nervous_System", url: "pdfs/Lec_3_Phy_White_Blood_Cells_&_The_Autonomic_Nervous_System.pdf" },
+            { title: "Lec 4 - Phy - The Parasympathetic Nervous System", url: "pdfs/Lec 4 - Phy - The Parasympathetic Nervous System.pdf" },
+            { title: "Lec 5 - Phy - The Cardiovascular System", url: "pdfs/Lec 5 - Phy - The Cardiovascular System.pdf" },
+            { title: "Lec 6 - Phy - ABP", url: "pdfs/Lec 6 - Phy - ABP.pdf" },
+            { title: "Phy - Lec 7&8 - The Endocrine System", url: "pdfs/Phy - Lec 7&8 - The Endocrine System.pdf" },
+            { title: "Phy - Lec 9 - G.I.T", url: "pdfs/Phy - Lec 9 - G.I.T.pdf" },
+            { title: "Physiology Blood", url: "pdfs/Physiology Blood.pdf" },
+            { title: "physiology S", url: "pdfs/physiology S.pdf" },
+            {title: "Phy - مقرر", url: "pdfs/Phy - مقرر.pdf"},
+            {title: "cardiovascular system", url: "pdfs/cardiovascular system.pdf"},
+            {title: "Endocrine System", url: "pdfs/Endocrine System.pdf"},
+            {title: "GIT system", url: "pdfs/GIT system.pdf"},
+            ],
+
+          quiz: [
+            {
+              question: "ما الوظيفة الأساسية للحويصلات الهوائية في الجهاز التنفسي؟",
+              options: ["تبادل غازي الأكسجين وثاني أكسيد الكربون", "ضخ الدم إلى الرئتين", "إفراز السرفاكتانت في القصبة الهوائية فقط", "ترشيح البول"],
+              answerIndex: 0
+            }
+          ]
+        },
+        {
+          id: "biochemistry",
+          name: "الكيمياء الحيوية (Biochemistry)",
+          desc: "الجزيئات الحيوية والإنزيمات والمسارات الأيضية.",
+          pdfs: [
+            { title: "Lec 1 - Bio - Acids And Bases", url: "pdfs/Lec 1 - Bio - Acids And Bases.pdf" },
+            { title: "Lec 2 - Bio - Chemistry Of Carbohydrates", url: "pdfs/Lec 2 - Bio - Chemistry Of Carbohydrates.pdf" },
+            { title: "Lec 3 - Bio - Carbohydrates Metablosim", url: "pdfs/Lec 3 - Bio - Carbohydrates Metablosim.pdf" },
+            { title: "Lec 4 - Bio - Classification of Lipids", url: "pdfs/Lec 4 - Bio - Classification of Lipids.docx" },
+            { title: "Lec 5 - Bio - Lipid Metabolism", url: "pdfs/Lec 5 - Bio - Lipid Metabolism.pdf" },
+            { title: "Lec 6 - Bio - Insulin", url: "pdfs/Lec 6 - Bio - Insulin.pdf" },
+            { title: "Bio - Lec 7 - Amino Acids Chemistry", url: "pdfs/Bio - Lec 7 - Amino Acids Chemistry.pdf" },
+            { title: "Bio - Lec 7 P2 - Protein Chemistry2", url: "pdfs/Bio - Lec 7 P2 - Protein Chemistry2.pdf" },
+            { title: "Bio - Lec 8 - Protein Metabolism", url: "pdfs/Bio - Lec 8 - Protein Metabolism.pdf" },
+            { title: "Lec 9 - Bio - Vitamins", url: "pdfs/Lec 9 - Bio - Vitamins.pdf" },
+            {title: "Lipid Chemistry", url: "pdfs/Lipid Chemistry.pdf"},
+            {title: "Protein Metabolism - Mind Map ", url: "pdfs/Protein Metabolism - Mind Map .pdf"},
+            {title: "Carbohydrate Chemistry", url: "pdfs/Carbohydrate Chemistry.pdf"},
+            {title: "GENERAL  PROTEIN  METABOLISM", url: "pdfs/GENERAL  PROTEIN  METABOLISM.pdf"},
+            {title: "VITAMINS", url: "pdfs/VITAMINS.pdf"},
+            {title: "SUM BIO", url: "pdfs/SUM BIO.pdf"},
+          ],
+          quiz: []
+        },
+        {
+          id: "microbiology",
+          name: "الميكروبيولوجي (Microbiology)",
+          desc: "الكائنات الدقيقة وآليات العدوى ومكافحة العدوى.",
+          pdfs: [
+           { title: "Lec 1 - Micro Sum", url: "pdfs/Lec 1 - Micro Sum.pdf" },
+            { title: "Lec 2 - Micro Sum", url: "pdfs/Lec 2 - Micro Sum.pdf" },
+            { title: "Lec 3 - Mico Sum", url: "pdfs/Lec 3 - Mico Sum.pdf" },
+            { title: "Lec 4 - Mico Sum", url: "pdfs/Lec 4 - Mico Sum.pdf" },
+            { title: "Micro - Lec 5 - Sum", url: "pdfs/Micro - Lec 5 - Sum.pdf" },
+            { title: "Lec 6 - Mico Sum", url: "pdfs/Lec 6 - Mico Sum.pdf" },
+            { title: "Lecture 7 SUM", url: "pdfs/Lecture 7 SUM.pdf" },
+            { title: "Lec 8 Applied SUM", url: "pdfs/Lec 8 Applied SUM.pdf" },
+            { title: "Lecture 9 -micro sum", url: "pdfs/Lecture 9 -micro sum.pdf" },
+            { title: "Lec 10 Micro applied3", url: "pdfs/Lec 10 Micro applied3.pdf" },
+           
+          ],
+          quiz: []
+        },
+        {
+          id: "fundamentals",
+          name: "أساسيات التمريض (Fundamentals of Nursing)",
+          desc: "مبادئ رعاية المرضى والمهارات التمريضية السريرية الأساسية.",
+          pdfs: [ 
+          { title: "ملخص_المحاضرة_الاولي_اساسيات_نظري (1)", url: "pdfs/ملخص_المحاضرة_الاولي_اساسيات_نظري (1).pdf" },
+          { title: "ملخص_المحاضرة_الثانية_الجزء_الاول_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_الثانية_الجزء_الاول_اساسيات_نظري.pdf" },
+          { title: "ملخص_المحاضرة_الثانية_الجزء_الثاني_اساسيات_نظري_الميديكال_التيرمنولوجي", url: "pdfs/ملخص_المحاضرة_الثانية_الجزء_الثاني_اساسيات_نظري_الميديكال_التيرمنولوجي.pdf" },
+          { title: "ملخص_المحاضرة_الثالثة_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_الثالثة_اساسيات_نظري.pdf" },
+          { title: "ملخص_المحاضرة_الرابعة_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_الرابعة_اساسيات_نظري.pdf" },
+          { title: "ملخص_المحاضرة_الخامسة_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_الخامسة_اساسيات_نظري.pdf" },
+          { title: "ملخص_المحاضرة_السادسة_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_السادسة_اساسيات_نظري.pdf" },
+          { title: "ملخص_المحاضرة_السابعة_اساسيات_نظري", url: "pdfs/ملخص_المحاضرة_السابعة_اساسيات_نظري.pdf" },
+          { title: "Lec 8 - Fund - Human Needs  - Sum (2)", url: "pdfs/Lec 8 - Fund - Human Needs  - Sum (2).pdf" },
+          { title: "خلاصة_المحاضرة_التاسعة_اساسيات_نظري_Table_summary (1)", url: "pdfs/خلاصة_المحاضرة_التاسعة_اساسيات_نظري_Table_summary (1).pdf" },
+          { title: "Lec 10 - Rest_&_sleep.._Basic[1]", url: "pdfs/Lec 10 - Rest_&_sleep.._Basic[1].pdf" },
+          { title: "لبوسة الاساسيات 1  (1)", url: "pdfs/لبوسة الاساسيات 1  (1).pdf" },
+          { title: "Summary of Critical thinking and Nursing process (1)", url: "pdfs/Summary of Critical thinking and Nursing process (1).pdf"},
+          ],
+          quiz: [
+            {
+              question: "ما الإجراء الأكثر فاعلية بمفرده للوقاية من العدوى المرتبطة بالرعاية الصحية؟",
+              options: ["نظافة اليدين", "إعطاء مضادات حيوية روتينية لكل الحالات", "ارتداء القفازات دون غسل اليدين", "تقليل التهوية فقط"],
+              answerIndex: 0
+            }
+          ]
+        },
+        {
+          id: "ethics",
+          name: "أخلاقيات المهنة والتشريعات",
+          desc: "أخلاقيات مهنة التمريض وحقوق المريض واللوائح الصحية.",
+          pdfs: [
+{ title: "Lec 1 - Ethics Sum", url: "pdfs/Lec 1 - Ethics Sum.pdf" },
+{ title: "Lec 2 - Ethics Sum - Legal Issues in Nursing", url: "pdfs/Lec 2 - Ethics Sum - Legal Issues in Nursing.pdf" },
+{ title: "Lec 3 - Ethics Sum - Ethical Principles in Nursing", url: "pdfs/Lec 3 - Ethics Sum - Ethical Principles in Nursing.pdf" },
+{ title: "Lec 4 - Ethics Sum - Ethical Theory", url: "pdfs/Lec 4 - Ethics Sum - Ethical Theory.pdf" },
+{ title: "Lec 5 - Ethics Sum - Ethical Decision Making", url: "pdfs/Lec 5 - Ethics Sum - Ethical Decision Making.pdf" },
+{ title: "Lec 6 - Ethics Sum - Ethical Dilemma", url: "pdfs/Lec 6 - Ethics Sum - Ethical Dilemma.pdf" },
+{ title: "Lec 7 - Ethics Sum - Negligence and Malpractice", url: "pdfs/Lec 7 - Ethics Sum - Negligence and Malpractice.pdf" },
+{ title: "Ethical Communication - Sum", url: "pdfs/Ethical Communication - Sum.pdf" },
+{ title: "Ethics and Documentation in Nursing SUM", url: "pdfs/Ethics and Documentation in Nursing  SUM.pdf" },
+{ title: "10- ethics and holistic care", url: "pdfs/10- ethics and  holistic care.pdf" },
+{ title: "11- caring relationship", url: "pdfs/11- caring relationship.pdf" },
+{ title: "Ethics - Sum", url: "pdfs/Ethics - Sum.pdf" },
+          ],
+          quiz: []
+        },
+        {
+          id: "English I",
+          name: "English I",
+          desc: "",
+          pdfs: [
+            { title: "Unit 1 - Sum", url: "pdfs/Unit 1 - Sum.pdf" },
+            { title: "Unit 2 - Sum", url: "pdfs/Unit 2 - Sum.pdf" },
+            { title: "Unit 3 - Sum", url: "pdfs/Unit 3 - Sum.pdf" },
+            { title: "Unit 4 - Sum#", url: "pdfs/Unit 4 - Sum#.pdf" },
+          ],
+          quiz: []
+        }
+      ];
+        
+
+      
+
+      const subjectsGrid = document.getElementById("subjects-cards-grid");
+      const detailTitle = document.getElementById("detail-subject-title");
+      const detailDesc = document.getElementById("detail-subject-desc");
+      const detailPdfList = document.getElementById("detail-pdf-list");
+      const detailPdfViewerWrap = document.getElementById("detail-pdf-viewer-wrap");
+      const detailPdfViewer = document.getElementById("detail-pdf-viewer");
+      const activePdfName = document.getElementById("active-pdf-name");
+
+      function encodePdfUrl(rawUrl) {
+        return encodeURI(rawUrl).replace(/#/g, "%23");
+      }
+
+      function closePdfViewer() {
+        detailPdfViewer.removeAttribute("src");
+        detailPdfViewerWrap.style.display = "none";
+        activePdfName.textContent = "معاينة الملف";
+      }
+
+      document.getElementById("close-pdf-viewer-btn").addEventListener("click", closePdfViewer);
+
+      function openSubjectPage(subject) {
+        detailTitle.textContent = subject.name;
+        detailDesc.textContent = subject.desc;
+        detailPdfList.innerHTML = "";
+        closePdfViewer();
+
+        const validPdfs = (subject.pdfs || []).filter(function (p) {
+          return p.url && p.url.trim();
+        });
+
+        if (!validPdfs.length) {
+          detailPdfList.innerHTML = '<p class="muted">لا توجد ملفات PDF مضافة لهذه المادة حاليًا.</p>';
+        } else {
+          validPdfs.forEach(function (pdf) {
+            const safeUrl = encodePdfUrl(pdf.url);
+            const parts = pdf.url.split("/");
+            const fileName = parts[parts.length - 1] || (pdf.title + ".pdf");
+
+            const row = document.createElement("div");
+            row.className = "pdf-row";
+
+            const infoDiv = document.createElement("div");
+            const strongTitle = document.createElement("strong");
+            strongTitle.textContent = pdf.title;
+            const pathDiv = document.createElement("div");
+            pathDiv.className = "muted";
+            pathDiv.style.fontSize = "0.82rem";
+            pathDiv.textContent = pdf.url;
+            infoDiv.appendChild(strongTitle);
+            infoDiv.appendChild(pathDiv);
+
+            const actionsDiv = document.createElement("div");
+            actionsDiv.style.display = "flex";
+            actionsDiv.style.gap = "8px";
+            actionsDiv.style.flexWrap = "wrap";
+
+            const viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "btn";
+            viewBtn.textContent = "فتح في الصفحة";
+            viewBtn.addEventListener("click", function () {
+              activePdfName.textContent = "معاينة: " + pdf.title;
+              detailPdfViewer.src = safeUrl;
+              detailPdfViewerWrap.style.display = "block";
+              detailPdfViewerWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+
+            const newTabLink = document.createElement("a");
+            newTabLink.className = "btn btn-outline";
+            newTabLink.href = safeUrl;
+            newTabLink.target = "_blank";
+            newTabLink.rel = "noopener";
+            newTabLink.textContent = "فتح في تبويب جديد";
+
+            const downloadLink = document.createElement("a");
+            downloadLink.className = "btn btn-secondary";
+            downloadLink.href = safeUrl;
+            downloadLink.setAttribute("download", fileName);
+            downloadLink.textContent = "تحميل PDF";
+
+            actionsDiv.appendChild(viewBtn);
+            actionsDiv.appendChild(newTabLink);
+            actionsDiv.appendChild(downloadLink);
+
+            row.appendChild(infoDiv);
+            row.appendChild(actionsDiv);
+            detailPdfList.appendChild(row);
+          });
+        }
+
+        switchView("subject-detail-view");
+      }
+
+      function renderSubjectsCards() {
+        subjectsGrid.innerHTML = "";
+        nursingSubjects.forEach(function (subj) {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const topDiv = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.textContent = subj.name;
+          const p = document.createElement("p");
+          p.className = "muted";
+          p.textContent = subj.desc;
+          topDiv.appendChild(h3);
+          topDiv.appendChild(p);
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "btn";
+          openBtn.textContent = "فتح المادة";
+          openBtn.addEventListener("click", function () {
+            openSubjectPage(subj);
+          });
+
+          card.appendChild(topDiv);
+          card.appendChild(openBtn);
+          subjectsGrid.appendChild(card);
+        });
+      }
+
+      renderSubjectsCards();
+
+      document.getElementById("back-to-subjects-btn").addEventListener("click", function () {
+        closePdfViewer();
+        switchView("subjects-view");
+      });
+
+      const quizSubjectSelect = document.getElementById("quiz-subject-select");
+      const allQuizContainer = document.getElementById("all-quiz-questions-container");
+      const allQuizResult = document.getElementById("all-quiz-result");
+
+      nursingSubjects.forEach(function (subj, idx) {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = subj.name;
+        quizSubjectSelect.appendChild(opt);
+      });
+
+      function buildQuestionsHtml(questionsList, groupPrefix) {
+        if (!questionsList || !questionsList.length) {
+          return '<p class="muted">لا توجد أسئلة كويز متاحة لهذه المادة حاليًا.</p>';
+        }
+        return questionsList
+          .map(function (q, qIdx) {
+            const optionsHtml = q.options
+              .map(function (opt, oIdx) {
+                return (
+                  '<label class="option-label">' +
+                  '<input type="radio" name="' + groupPrefix + "_" + qIdx + '" value="' + oIdx + '" />' +
+                  "<span>" + opt + "</span>" +
+                  "</label>"
+                );
+              })
+              .join("");
+            return '<div class="q-card"><h3>' + (qIdx + 1) + ". " + q.question + "</h3>" + optionsHtml + "</div>";
+          })
+          .join("");
+      }
+
+      function renderSelectedSubjectQuiz() {
+        const subj = nursingSubjects[Number(quizSubjectSelect.value) || 0];
+        allQuizResult.style.display = "none";
+        allQuizContainer.innerHTML = buildQuestionsHtml(subj.quiz, "quiz_" + subj.id);
+      }
+
+      renderSelectedSubjectQuiz();
+      quizSubjectSelect.addEventListener("change", renderSelectedSubjectQuiz);
+
+      document.getElementById("submit-all-quiz-btn").addEventListener("click", function () {
+        const subj = nursingSubjects[Number(quizSubjectSelect.value) || 0];
+        if (!subj.quiz || !subj.quiz.length) return;
+        let score = 0;
+        subj.quiz.forEach(function (q, idx) {
+          const selected = document.querySelector('input[name="quiz_' + subj.id + "_" + idx + '"]:checked');
+          if (selected && Number(selected.value) === q.answerIndex) score++;
+        });
+        allQuizResult.style.display = "block";
+        allQuizResult.textContent = "النتيجة: " + score + " / " + subj.quiz.length;
+      });
+
+      document.getElementById("reset-all-quiz-btn").addEventListener("click", renderSelectedSubjectQuiz);
+
+      const siteSearchInput = document.getElementById("site-search-input");
+      const siteSearchResults = document.getElementById("site-search-results");
+
+      siteSearchInput.addEventListener("input", function () {
+        const term = siteSearchInput.value.trim().toLowerCase();
+        siteSearchResults.innerHTML = "";
+        if (!term) return;
+
+        const matches = [];
+
+        nursingSubjects.forEach(function (s, idx) {
+          if (s.name.toLowerCase().includes(term) || s.desc.toLowerCase().includes(term)) {
+            matches.push({
+              label: s.name,
+              sub: s.desc,
+              action: function () {
+                openSubjectPage(s);
+              }
+            });
+          }
+          (s.pdfs || []).forEach(function (pdf) {
+            if (pdf.title.toLowerCase().includes(term)) {
+              matches.push({
+                label: pdf.title,
+                sub: s.name,
+                action: function () {
+                  openSubjectPage(s);
+                }
+              });
+            }
+          });
+          (s.quiz || []).forEach(function (q, qIdx) {
+            if (q.question.toLowerCase().includes(term)) {
+              matches.push({
+                label: q.question,
+                sub: s.name + " — سؤال " + (qIdx + 1),
+                action: function () {
+                  quizSubjectSelect.value = idx;
+                  renderSelectedSubjectQuiz();
+                  switchView("quiz-view");
+                }
+              });
+            }
+          });
+        });
+
+        surahs.forEach(function (name, idx) {
+          const num = idx + 1;
+          if (name.toLowerCase().includes(term) || String(num) === term) {
+            matches.push({
+              label: num + " - سورة " + name,
+              sub: "المصحف الصوتي الكامل",
+              action: function () {
+                switchView("quran-view");
+                loadSurah(num, true);
+              }
+            });
+          }
+        });
+
+        if (!matches.length) {
+          siteSearchResults.innerHTML = '<p class="muted">لا توجد نتائج مطابقة.</p>';
+          return;
+        }
+
+        matches.slice(0, 12).forEach(function (m) {
+          const div = document.createElement("div");
+          div.className = "search-item";
+
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = m.label;
+          const subDiv = document.createElement("div");
+          subDiv.className = "muted";
+          subDiv.style.fontSize = "0.84rem";
+          subDiv.textContent = m.sub;
+          left.appendChild(strong);
+          left.appendChild(subDiv);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn";
+          btn.textContent = "فتح";
+          btn.addEventListener("click", m.action);
+
+          div.appendChild(left);
+          div.appendChild(btn);
+          siteSearchResults.appendChild(div);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
